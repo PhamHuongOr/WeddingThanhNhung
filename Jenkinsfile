@@ -58,7 +58,7 @@ pipeline {
                     fi
                 '''
 
-                sh 'docker build --pull -t "$IMAGE:$GIT_COMMIT_SHORT" -t "$IMAGE:latest" .'
+                sh 'docker build --pull -f Dockerfile.nginx -t "$IMAGE:$GIT_COMMIT_SHORT" -t "$IMAGE:latest" .'
             }
         }
 

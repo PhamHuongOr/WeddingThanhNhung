@@ -5,7 +5,7 @@ dist
 .env
 .env.*
 tools
-Dockerfile
+Dockerfile.nginx
 Jenkinsfile
 nginx.conf
 ReadMe.md

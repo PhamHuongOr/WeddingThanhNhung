@@ -40,7 +40,7 @@ wp-content/
   pic/                      favicon and dress-code icons
   vendor/                   pinned copies of Swiper, Fancybox, lazysizes, Remix Icon (see VERSIONS.md)
 nginx.conf                  gzip, cache headers, no dotfiles
-Dockerfile, .dockerignore   image with only the site files
+Dockerfile.nginx, .dockerignore   image with only the site files
 Jenkinsfile                 build, smoke test, push, deploy, Telegram notifications
 tools/                      qr_code.py (QR for the printed cards), cwebp-jpg.bat (bulk JPG -> full-size WebP)
 ```
@@ -87,7 +87,7 @@ python3 -m http.server 8000
 Or the same way it runs in production:
 
 ```bash
-docker build -t wedding .
+docker build -f Dockerfile.nginx -t wedding .
 docker run --rm -p 8080:80 wedding
 # open http://localhost:8080
 ```
