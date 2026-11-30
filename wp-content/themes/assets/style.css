@@ -1380,6 +1380,26 @@ main {
     height: auto;
 }
 
+.gift-qr-preview.bank-qr-shot {
+    width: 280px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.bank-qr-shot img {
+    width: 280px;
+    max-width: none;
+    transform: translateY(-74px);
+}
+
+.bank-qr-shot--bride {
+    height: 450px;
+}
+
+.bank-qr-shot--groom {
+    height: 320px;
+}
+
 /* end Gá»¬I QUĂ  */
 /* THANK YOU */
 .section-thankyou {
