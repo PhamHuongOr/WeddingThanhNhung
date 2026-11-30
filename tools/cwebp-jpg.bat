@@ -1,3 +1,14 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4112a04124168123f0d0ce9aeba083d93facf8dcd7c792486918342301e00176
-size 265
+@echo off
+
+set /a counter=0
+
+for %%f in (*.jpg) do (
+	C:\libwebp\bin\cwebp.exe -q 100 %%f -o %%~nf.webp
+	set /A counter=counter+1
+)
+
+echo ************************************
+echo %counter% files have been processed.
+echo ************************************
+
+pause
