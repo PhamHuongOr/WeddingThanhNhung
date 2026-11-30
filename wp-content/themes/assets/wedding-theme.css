@@ -1,0 +1,970 @@
+/* Shared visual styles for the invitation and its interactive sections. */
+:root {
+    --bg: #fffaf7;
+    --surface: #fffdfb;
+    --surface-alt: #f6eeea;
+    --primary-color: #80594f;
+    --secondary-color: #b78b80;
+    --light-primary: #f1e3dc;
+    --text-dark: #4e3f39;
+    --text-gray: #786a63;
+    --border-soft: #e9dbd3;
+    --card-radius: 28px;
+    --card-shadow: 0 12px 44px rgba(100, 68, 53, .06);
+    --section-space: clamp(64px, 7vw, 96px);
+}
+
+html {
+    background: var(--bg);
+    color: var(--text-dark);
+    font-family: var(--primary-font);
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 32px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text-dark);
+    font-family: var(--primary-font);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+button, input, textarea {
+    font-family: var(--primary-font);
+}
+
+::selection {
+    background: #ebd1c8;
+    color: #49312a;
+}
+
+.container {
+    width: 100%;
+    max-width: 1080px;
+    padding-inline: 24px;
+}
+
+.section-heading {
+    margin-bottom: 36px;
+}
+
+.subtitle,
+.popup-eyebrow {
+    color: var(--primary-color);
+    font-family: var(--primary-font);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    line-height: 1.8;
+}
+
+.section-title {
+    margin-top: 8px;
+    font-family: var(--title-font);
+    font-size: clamp(34px, 4.6vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.section-heading > p:last-child:not(.subtitle) {
+    max-width: 560px;
+    color: var(--text-gray);
+    line-height: 1.9;
+}
+
+/* The same palette and typefaces apply before entering the invitation. */
+#welcome-modal {
+    padding: 24px;
+    background: rgba(63, 44, 37, .55);
+    backdrop-filter: blur(8px);
+}
+
+#welcome-modal .welcome-dialog {
+    width: 100%;
+    max-width: 620px;
+    padding: clamp(28px, 5vw, 48px);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--card-radius);
+    background: var(--bg);
+    box-shadow: var(--card-shadow);
+}
+
+#welcome-modal h2 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-family: var(--title-font);
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+#welcome-modal p {
+    color: var(--text-gray);
+    font-family: var(--primary-font);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+#welcome-modal .welcome-btn {
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid var(--primary-color);
+    border-radius: 999px;
+    background: var(--primary-color);
+    color: #fff;
+    font-family: var(--primary-font);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#welcome-modal .welcome-btn-quiet {
+    background: transparent;
+    color: var(--primary-color);
+}
+
+/* Hero */
+.banner-picture {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#banner .banner-bg {
+    object-position: 55% 35%;
+}
+
+#banner {
+    padding: 72px 0 48px;
+}
+
+.banner-container {
+    width: calc(100% - 48px);
+    max-width: 480px;
+    gap: 28px;
+    padding: 42px 28px 32px;
+    border-color: #ffffffa6;
+    border-radius: 200px 200px 32px 32px;
+    background: rgba(56, 40, 33, .24);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    box-shadow: 0 16px 60px #32231c1f;
+}
+
+.banner-title {
+    font-family: var(--title-font);
+    font-size: clamp(25px, 4vw, 32px);
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.banner-name {
+    gap: 6px;
+    font-size: clamp(68px, 16vw, 108px);
+    line-height: 1.18;
+}
+
+.banner-name-join {
+    font-size: .35em;
+}
+
+.banner-date {
+    width: 100%;
+    padding: 18px 0;
+    border-color: #ffffff69;
+    font-family: var(--primary-font);
+}
+
+.group-date {
+    margin-top: 0;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: clamp(8px, 2vw, 16px);
+    font-weight: 400;
+    text-transform: none;
+}
+
+.group-date > .banner-day-month {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px;
+    font-family: var(--title-font);
+    font-size: clamp(42px, 12vw, 56px);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.group-date > span:nth-child(odd) {
+    border-color: #ffffff69;
+    padding: 8px 0;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.45;
+}
+
+.group-date > .day_name {
+    font-size: clamp(14px, 4.2vw, 20px);
+}
+
+.group-date > .banner_time {
+    font-size: clamp(18px, 4.6vw, 24px);
+    white-space: nowrap;
+}
+
+.banner-day-month .banner_date,
+.banner-day-month .banner_month {
+    font: inherit;
+}
+
+.banner-day-month .banner-date-separator {
+    font-size: .8em;
+    opacity: .75;
+}
+
+.banner_year {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--title-font);
+    font-size: 28px;
+}
+
+.banner-lunar-date {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.7;
+    text-wrap: balance;
+    opacity: .9;
+}
+
+.group-add {
+    margin-top: 16px;
+    gap: 4px;
+}
+
+.group-add p {
+    font-family: var(--primary-font);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .85;
+}
+
+.group-add .banner_location_adress {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.about-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 18px;
+    border: 1px solid #ffffff8c;
+    border-radius: 999px;
+    background: #ffffff0d;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.about-actions a:hover {
+    background: #ffffff26;
+    transform: translateY(-1px);
+}
+
+/* Portraits and invitations */
+#about, #album {
+    background: var(--bg);
+}
+
+.about-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    max-width: 840px;
+    margin: 0 auto;
+}
+
+.about-card {
+    aspect-ratio: 4 / 5;
+    border-radius: 180px 180px 28px 28px;
+    box-shadow: var(--card-shadow);
+}
+
+.about-body {
+    padding: 56px 24px 24px;
+    background-image: linear-gradient(to top, #5b4037f0, #5b403780 65%, transparent);
+}
+
+.about-body h3 {
+    font-size: 40px;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.3;
+}
+
+.bride_birthday, .groom_birthday {
+    padding-top: 8px;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+#countdown-section {
+    background: var(--surface-alt);
+}
+
+#countdown-section > .container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.count-down {
+    grid-column: 1 / -1;
+    gap: 16px;
+    padding: clamp(32px, 5vw, 56px) 24px;
+    border-radius: var(--card-radius);
+    background-color: #896c61;
+    background-blend-mode: multiply;
+    --counter-max-fs: 3.4rem;
+}
+
+.count-down .subtitle {
+    color: #fff;
+}
+
+.count-down .heartbeat {
+    width: 42px;
+    height: 42px;
+}
+
+#together-counter {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 620px;
+    margin: 0;
+}
+
+#together-counter > div {
+    width: auto;
+    padding: 0;
+    margin: 0;
+}
+
+#together-counter .blur-bg {
+    min-height: 108px;
+    padding: 16px 10px;
+    border: 1px solid #ffffff4d;
+    border-radius: 20px;
+    background: #ffffff1f;
+}
+
+.count-down .uk-countdown-number {
+    font-family: var(--title-font);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.count-down .uk-countdown-label {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.count-down > p:last-child {
+    font-size: 14px;
+    text-wrap: balance;
+}
+
+.invitation {
+    background: transparent;
+}
+
+.invitation-container {
+    height: 100%;
+    padding: 0;
+}
+
+.invitation-card, .address-card, .wishes-form, .wishes-board {
+    border: 1px solid var(--border-soft);
+    border-radius: var(--card-radius);
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+}
+
+.invitation-card {
+    height: 100%;
+    padding: 32px 24px;
+    gap: 16px;
+}
+
+.invitation-card img {
+    max-width: 180px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    padding: 6px;
+    border: 1px solid var(--border-soft);
+    border-radius: 120px 120px 20px 20px;
+    background: transparent;
+}
+
+.card-title {
+    color: var(--primary-color);
+    font-size: 36px;
+    font-weight: 500;
+}
+
+.invitation-card address {
+    max-width: 320px;
+    color: var(--text-gray);
+    font-size: 14px;
+    font-style: normal;
+}
+
+.invi_time {
+    gap: 12px;
+    margin-bottom: 0;
+}
+
+.invi_group_time {
+    gap: 14px;
+}
+
+.invi_date_number {
+    font-size: clamp(36px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.invi_date_text, .invi_year_text {
+    border-color: var(--border-soft);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.invi_amlich {
+    color: var(--text-gray);
+    font-size: 12px;
+}
+
+/* Addresses and the schedule share the same quiet card treatment. */
+.family-addresses, .wishes-section {
+    background: var(--bg);
+}
+
+.address-card {
+    padding: 36px 28px;
+}
+
+.address-icon, .wish-avatar {
+    background: var(--light-primary);
+}
+
+.address-card h3 {
+    font-size: 36px;
+    font-weight: 500;
+}
+
+.address-person {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.address-card address {
+    color: var(--text-gray);
+}
+
+.dresscode {
+    background: var(--surface-alt);
+    box-shadow: none;
+    color: var(--text-dark);
+}
+
+.dresscode .section-title {
+    color: var(--primary-color);
+}
+
+.dresscode .uk-position-center,
+.dress-items > span {
+    display: none;
+}
+
+.dresscode .uk-margin-large-top {
+    margin-top: 36px !important;
+}
+
+.dresscode .uk-flex-center.uk-child-width-1-1 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-left: 0;
+}
+
+.dresscode .uk-flex-center.uk-child-width-1-1 > div {
+    width: auto;
+    padding: 0;
+}
+
+.dresscode .dress-items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    margin: 0 !important;
+    padding: 28px 16px;
+    border: 1px solid var(--border-soft);
+    border-radius: 24px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.dress-items > div {
+    width: 100%;
+    padding: 0;
+}
+
+.dress-items .dress-media,
+.dress-items .dress-content {
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+.dress-media img {
+    width: 60px;
+    margin: 0 auto 20px;
+}
+
+.dresscode .dress-time {
+    color: var(--primary-color);
+    font-family: var(--title-font);
+    font-size: 34px;
+    font-weight: 500;
+}
+
+.dresscode .dress-title {
+    margin-top: 8px !important;
+    color: var(--text-gray);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* Photos, forms and popups */
+.album-slide .swiper-slide img {
+    aspect-ratio: 4 / 5;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    border: 5px solid var(--surface);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+}
+
+.bank-details, .gift-qr-preview {
+    border-color: var(--border-soft);
+    border-radius: 20px;
+    background: var(--bg);
+}
+
+/* The guestbook pairs a letter-writing form with four wishes per page. */
+.wishes-section {
+    background: linear-gradient(180deg, var(--bg), #f5ece6 48%, var(--bg));
+}
+
+.wishes-section .section-heading {
+    margin-bottom: 44px;
+}
+
+.wishes-section .wishes-intro {
+    max-width: 480px;
+}
+
+.wishes-section .wishes-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 36px;
+}
+
+.wishes-section .wishes-form {
+    position: relative;
+    padding: 30px 28px 24px;
+    border-color: #e2cfc2;
+    border-radius: 24px;
+    background: #fffdf9;
+    box-shadow: 0 16px 48px #80594f0a;
+}
+
+.wishes-form-eyebrow {
+    color: var(--text-gray);
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.wishes-couple {
+    margin: 6px 0 24px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--primary-color);
+    font-family: var(--script-font);
+    font-size: clamp(30px, 4vw, 38px);
+    line-height: 1.6;
+    text-align: center;
+}
+
+.wishes-section .wishes-form h3 {
+    font-family: var(--title-font);
+    font-size: 29px;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.wishes-form .wishes-field {
+    margin-top: 22px;
+}
+
+.wishes-field label {
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.wishes-form .wishes-field input,
+.wishes-form .wishes-field textarea {
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid #d9c7bb;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-dark);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.wishes-form .wishes-field textarea {
+    min-height: 112px;
+}
+
+.wishes-form .wishes-field [aria-invalid="true"] {
+    border-bottom-color: #ac3434;
+}
+
+.wishes-form .wish-length {
+    margin-top: 6px;
+    font-size: 10px;
+}
+
+.wishes-form .wishes-submit {
+    min-height: 46px;
+    margin-top: 22px;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.wishes-form .wishes-local-note,
+.wishes-form .wishes-status {
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.wishes-section .wishes-board {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.wishes-board-heading {
+    margin-bottom: 20px;
+    gap: 12px;
+}
+
+.wishes-section .wishes-board h3 {
+    font-family: var(--title-font);
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.wishes-board .wishes-count {
+    padding: 4px 10px;
+    border: 1px solid #dfcbbd;
+    background: transparent;
+    font-size: 10px;
+}
+
+.wishes-section .wishes-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-height: none;
+    overflow: visible;
+}
+
+.wishes-list .wish-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 264px;
+    padding: 24px;
+    border: 1px solid #e4d3c7;
+    border-radius: 22px;
+    background: #fffdf9;
+    box-shadow: 0 6px 24px #80594f05;
+}
+
+.wishes-list .wish-card:nth-child(4n + 2),
+.wishes-list .wish-card:nth-child(4n + 3) {
+    background: #f8efea;
+}
+
+.wish-card::before {
+    content: '“';
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: #dfc5b6;
+    font-family: var(--title-font);
+    font-size: 72px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.wish-card-heading {
+    position: relative;
+    gap: 10px;
+    padding-right: 18px;
+}
+
+.wish-card .wish-avatar {
+    width: 30px;
+    height: 30px;
+    background: #eeddcf;
+    color: #79574b;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.wish-card .wish-author {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+.wish-card .wish-message {
+    flex-grow: 1;
+    margin: 20px 0 18px;
+    color: #655048;
+    font-family: var(--title-font);
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.wish-meta {
+    align-self: flex-start;
+    color: var(--text-gray);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.wish-card span.wish-meta {
+    padding: 0;
+    background: transparent;
+    color: #8d7568;
+    font-size: 10px;
+}
+
+.wish-card time.wish-meta {
+    font-size: 10px;
+}
+
+.wishes-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.wishes-pagination button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 88px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #d8c2b3;
+    border-radius: 999px;
+    color: var(--primary-color);
+    background: #fffdf980;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.wishes-pagination button i {
+    color: inherit;
+}
+
+.wishes-pagination button:hover:not(:disabled) {
+    background: #ecdccf;
+}
+
+.wishes-pagination button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+#wishes-page {
+    color: var(--text-gray);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+    .wishes-section .wishes-grid {
+        grid-template-columns: 340px minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .wishes-section .wishes-form {
+        position: sticky;
+        top: 28px;
+    }
+}
+
+@media (max-width: 539px) {
+    .wishes-section .wishes-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .wishes-list .wish-card {
+        min-height: 0;
+    }
+
+    .wishes-section .wishes-form {
+        padding: 28px 24px 24px;
+    }
+}
+
+.wishes-count, .person-popup .gift-demo-note {
+    background: var(--light-primary);
+}
+
+.wishes-submit, .family-addresses .address-map-link, .person-popup .popup-button {
+    border-radius: 999px;
+    font-weight: 500;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.wishes-submit:hover, .family-addresses .address-map-link:hover,
+.person-popup .popup-button:not(.popup-button-secondary):hover {
+    background: #69483f;
+}
+
+.person-popup {
+    padding: 36px 28px 24px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--card-radius);
+    background: var(--bg);
+}
+
+.person-popup .popup-title {
+    font-size: 40px;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.3;
+}
+
+.person-popup .contact-number {
+    font-family: var(--title-font);
+    font-size: clamp(30px, 8vw, 40px);
+    font-weight: 500;
+}
+
+.bank-details dd {
+    font-weight: 500;
+}
+
+.section-thankyou {
+    min-height: 70vh;
+    padding: 88px 0;
+}
+
+.section-thankyou .banner-title {
+    margin-bottom: 24px;
+    font-family: var(--script-font);
+    font-size: clamp(48px, 8vw, 76px);
+    font-style: normal;
+}
+
+.thankyou-des {
+    max-width: 580px;
+    font-size: 16px;
+    line-height: 2;
+    text-wrap: balance;
+}
+
+.toggleAudio {
+    top: 20px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ffffff80;
+    box-shadow: 0 4px 18px #4e3f391a;
+}
+
+:where(button, a):focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+    .container { padding-inline: 20px; }
+    .banner-container { width: calc(100% - 40px); padding-inline: 24px; }
+    .about-container { gap: 24px; }
+    .about-body { padding-inline: 16px; }
+    .dresscode .uk-flex-center.uk-child-width-1-1 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .family-addresses-grid, .wishes-grid { gap: 24px; }
+}
+
+@media (max-width: 639px) {
+    #banner .banner-bg { object-position: 50% 30%; }
+    .about-container, #countdown-section > .container { grid-template-columns: minmax(0, 1fr); }
+    .about-container { max-width: 380px; }
+    .about-card { border-radius: 160px 160px 28px 28px; }
+    .banner-container { padding-top: 36px; gap: 24px; }
+    .count-down { padding-inline: 16px; }
+    #together-counter { gap: 8px; }
+    #together-counter .blur-bg { min-height: 86px; padding: 14px 6px; border-radius: 16px; }
+    .count-down .uk-countdown-label { font-size: 11px; }
+    .address-card, .wishes-form, .wishes-board { padding: 28px 22px; }
+    .invitation-card { padding: 28px 20px; }
+    .wishes-board-heading { gap: 10px; }
+    .section-thankyou { min-height: 60vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-actions a, .wishes-submit, .address-map-link, .popup-button { transition: none; }
+}

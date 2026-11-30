@@ -1,0 +1,21 @@
+{
+  "roles": {
+    "hero": { "source": "KKKK7780.jpg", "maxSize": 1920 },
+    "hero-mobile": { "source": "KKKK7785.jpg", "maxSize": 2160 },
+    "bride": { "source": "KKKK7874.jpg", "width": 900, "height": 1125, "focus": [0.5, 0.15] },
+    "groom": { "source": "HAN00273.jpg", "crop": [0.12, 0.13, 0.88, 0.85], "width": 900, "height": 1125 },
+    "countdown": { "source": "KKKK7753.jpg", "maxSize": 1600 },
+    "ceremony": { "source": "KKKK7766.jpg", "crop": [0, 0.27, 1, 1], "width": 640, "height": 800 },
+    "reception": { "source": "KKKK7785.jpg", "width": 640, "height": 800, "focus": [0.5, 0.25] },
+    "thankyou": { "source": "KKKK7836.jpg", "maxSize": 1600 },
+    "share": { "source": "KKKK7780.jpg", "width": 1200, "height": 630, "focus": [0.55, 0.35], "format": "jpg" }
+  },
+  "gallery": [
+    "KKKK7785.jpg", "KKKK7874.jpg", "HAN00273.jpg", "KKKK7735.jpg",
+    "KKKK7753.jpg", "KKKK7766.jpg", "KKKK7780.jpg", "KKKK7836.jpg",
+    "KKKK7666.jpg", "KKKK7698.jpg", "KKKK7909.jpg", "KKKK7922.jpg",
+    "KKKK7858.jpg", "KKKK7988.jpg", "HAN00016.jpg", "HAN00023.jpg",
+    "HAN00026.jpg", "HAN00156.jpg", "HAN00168.jpg", "HAN00182.jpg",
+    "HAN00212.jpg", "HAN00264.jpg", "HAN09971.jpg", "HAN00143.jpg"
+  ]
+}

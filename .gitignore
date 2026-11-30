@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+# Full-resolution originals stay local; deploy the optimized wp-content/photos copies.
+/image/
