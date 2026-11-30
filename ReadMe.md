@@ -2,7 +2,7 @@
 
 ## Overview
 
-The wedding website of **Thanh & Nhung**. The hero announces **Lễ Thành Hôn**, **03/01/2027 at 11:00**, at **Tư gia nhà trai**. The reception invitation and countdown use the same date and time. The separate ceremony invitation remains on **20/11/2026**.
+The wedding website of **Thanh & Nhung**. The hero announces **Lễ Thành Hôn**, **03/01/2027 at 11:00**, at **Tư gia nhà trai**. The reception invitation and countdown use the same date and time. The separate ceremony invitation remains on **20/11/2026** at **Giáo xứ Kẻ Vang, Giáo phận Hà Tĩnh**.
 
 Verified lunar dates: [20/11/2026 corresponds to 12/10, Bính Ngọ](https://amlich.vn/xem-ngay-tot-xau-20-11-2026); [03/01/2027 corresponds to 26/11/2026, Bính Ngọ](https://xskt.com.vn/lich-am-van-nien/ngay/3-1-2027). The early-January event is still in the previous lunar year; both invitation cards and the hero use the explicit lunar year name.
 
