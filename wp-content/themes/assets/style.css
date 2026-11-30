@@ -1387,17 +1387,26 @@ main {
 }
 
 .bank-qr-shot img {
-    width: 280px;
+    width: 425px;
+    height: auto;
     max-width: none;
-    transform: translateY(-74px);
+    max-height: none;
 }
 
 .bank-qr-shot--bride {
-    height: 450px;
+    height: 505px;
+}
+
+.bank-qr-shot--bride img {
+    transform: translate(-72px, -150px);
 }
 
 .bank-qr-shot--groom {
-    height: 320px;
+    height: 432px;
+}
+
+.bank-qr-shot--groom img {
+    transform: translate(-73px, -122px);
 }
 
 /* end Gá»¬I QUĂ  */
