@@ -18,7 +18,7 @@ It is a single static page (`index.html`), ready to deploy on Vercel or serve wi
 4. **Wedding countdown and invitation cards**: days, hours, minutes and seconds until 03/01/2027 at 11:00 (Vietnam time, UTC+7), stopping at zero when the date arrives, then one card per ceremony with address, date and lunar date.
 5. **Family addresses**: separate groom/bride family cards with names, addresses and Google Maps directions. Map buttons appear here rather than being repeated in the hero and invitation cards. Update the addresses here and in the invitation cards if the owners supply new locations.
 6. **Dress code / schedule** for the day.
-7. **Wedding Album**: 24 selected photos from the supplied wedding shoot, with portrait thumbnails and full-aspect-ratio lightbox images.
+7. **Wedding Album**: 48 selected photos from both supplied wedding shoots, with portrait thumbnails and full-aspect-ratio lightbox images.
 8. **Gift popups (About us)**: individual gift popups with confirmed QR images, bank/account details and copy-account buttons for Nhung (Vietcombank) and Thanh (BIDV).
 9. **Wishes**: Vietnamese name/message form and a newest-first guestbook showing the sender, message and Vietnam-local timestamp. The local demo stores wishes only in the current browser's `localStorage` (`thanh-nhung-wishes-v1`) and syncs across its tabs. This is not a shared guestbook; a backend/database is needed for guests on different devices to see the same wishes. Required fields and lengths are validated; messages are rendered as plain text.
    The preview includes 10 fictional wishes, each marked “Lời chúc mẫu”. These are not written to localStorage. The letter-style form sits beside four greeting cards per page (one column on phones), with Previous/Next navigation instead of an inner scrollbar. Actual submissions appear first on page one and retain their timestamps; reloading does not duplicate the examples or replace saved messages.
@@ -33,7 +33,7 @@ It is a single static page (`index.html`), ready to deploy on Vercel or serve wi
 index.html                  the page (markup + a small inline script)
 wp-content/
   themes/css, assets/       site styles (UIkit, theme, wedding, style.css)
-  photos/                   optimized hero/portraits/backgrounds, 24 gallery photos + thumbnails, social preview
+  photos/                   optimized hero/portraits/backgrounds, 48 gallery photos + thumbnails, social preview
   themes/assets/wedding-theme.css  shared ivory/rose palette, Cormorant Garamond headings, Quicksand body text, WindSong names, card/button spacing and responsive layouts
   themes/js/                UIkit, AOS and main-wedding8a54.js (sliders, lightbox, animations)
   themes/font/              SVN-Gilroy
@@ -142,7 +142,7 @@ The printed QR code (`tools/qr_code.py`) points to `https://www.yamiannephilim.c
 
 ## Local wedding photos
 
-All sample wedding photographs have been replaced with supplied photos, with the current website selection taken from `image/CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/`. The 535 original files (about 2.7 GB) stay untouched in the local `image/` folder. Originals are ignored by Git and the Vercel uploader; the generated assets under `wp-content/photos/` are the files to commit and deploy. Docker and Vercel builds already include this directory through the existing site allowlist.
+All sample wedding photographs have been replaced with supplied photos. The 48-photo album combines the earlier selection with the new shoot in `image/CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/`. The 535 original files (about 2.7 GB) stay untouched in the local `image/` folder. Originals are ignored by Git and the Vercel uploader; the generated assets under `wp-content/photos/` are the files to commit and deploy. Docker and Vercel builds already include this directory through the existing site allowlist.
 
 `scripts/site-images.json` records every source filename, role, crop and gallery selection. To change a selection or regenerate the assets:
 
