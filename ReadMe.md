@@ -105,7 +105,7 @@ npx vercel --prod
 
 Choose the intended Vercel account/team and create or link the `yami-buzzy` project. `vercel.json` sets the framework to **Other**, the build command to `npm run build`, and the output directory to `dist`. No environment variables are needed. Local project/account settings in `.vercel/` are ignored by Git.
 
-For automatic deployments, push these files to GitHub and import the repository at https://vercel.com/new (or connect it under the Vercel project's Git settings). Use repository root `./`, the **Other** preset, and the build/output settings above. Select `main` as the production branch. In Vercel's Git settings, enable **Git Large File Storage (LFS)** so images and fonts are downloaded when cloning the repository.
+For automatic deployments, push these files to GitHub and import the repository at https://vercel.com/new (or connect it under the Vercel project's Git settings). Use repository root `./`, the **Other** preset, and the build/output settings above. Select `main` as the production branch. All deployed images are regular Git files, so Git LFS is not required.
 
 Both `/` and `/wedding-card` serve the invitation. Trailing slashes redirect to the path without a slash so relative asset URLs resolve correctly. Missing files return 404. The output excludes source scripts, tools and deployment files. Images/fonts have a 30-day browser cache; HTML/CSS/JS revalidate on each visit.
 
@@ -142,7 +142,7 @@ The printed QR code (`tools/qr_code.py`) points to `https://www.yamiannephilim.c
 
 ## Local wedding photos
 
-All sample wedding photographs have been replaced with supplied photos. The original 243 JPG files (about 2.6 GB) stay untouched in the local `image/` folder. Originals are ignored by Git and the Vercel uploader; the generated assets under `wp-content/photos/` are the files to commit and deploy. Docker and Vercel builds already include this directory through the existing site allowlist.
+All sample wedding photographs have been replaced with supplied photos, with the current website selection taken from `image/CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/`. The 535 original files (about 2.7 GB) stay untouched in the local `image/` folder. Originals are ignored by Git and the Vercel uploader; the generated assets under `wp-content/photos/` are the files to commit and deploy. Docker and Vercel builds already include this directory through the existing site allowlist.
 
 `scripts/site-images.json` records every source filename, role, crop and gallery selection. To change a selection or regenerate the assets:
 

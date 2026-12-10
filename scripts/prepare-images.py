@@ -17,7 +17,8 @@ MANIFEST = json.loads((ROOT / "scripts" / "site-images.json").read_text(encoding
 
 def load_photo(filename):
     source = (ORIGINALS / filename).resolve()
-    if source.parent != ORIGINALS.resolve():
+    originals = ORIGINALS.resolve()
+    if source != originals and originals not in source.parents:
         raise ValueError(f"Invalid source: {filename}")
     with Image.open(source) as original:
         profile_data = original.info.get("icc_profile")
