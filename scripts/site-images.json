@@ -1,13 +1,13 @@
 {
   "roles": {
-    "hero": { "source": "CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/TEO_5119.jpg", "maxSize": 1920 },
-    "hero-mobile": { "source": "CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/TEO_5139.jpg", "maxSize": 2160 },
+    "hero": { "source": "KKKK7780.jpg", "maxSize": 1920 },
+    "hero-mobile": { "source": "KKKK7785.jpg", "maxSize": 2160 },
     "bride": { "source": "CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/TEO_4903.jpg", "width": 900, "height": 1125, "focus": [0.5, 0.25] },
     "groom": { "source": "CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/TEO_4868.jpg", "width": 900, "height": 1125, "focus": [0.5, 0.22] },
-    "countdown": { "source": "CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/TEO_5077.jpg", "maxSize": 1600 },
+    "countdown": { "source": "KKKK7753.jpg", "maxSize": 1600 },
     "ceremony": { "source": "CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/TEO_5139.jpg", "width": 640, "height": 800, "focus": [0.5, 0.35] },
     "reception": { "source": "CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/TEO_4983.jpg", "width": 640, "height": 800, "focus": [0.5, 0.3] },
-    "thankyou": { "source": "CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/TEO_5077.jpg", "maxSize": 1600 },
+    "thankyou": { "source": "KKKK7836.jpg", "maxSize": 1600 },
     "share": { "source": "CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/TEO_5119.jpg", "width": 1200, "height": 630, "focus": [0.5, 0.45], "format": "jpg" }
   },
   "gallery": [
