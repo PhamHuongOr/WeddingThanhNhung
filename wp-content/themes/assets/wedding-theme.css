@@ -134,7 +134,7 @@ button, input, textarea {
 }
 
 #banner .banner-bg {
-    object-position: 55% 35%;
+    object-position: center 25%;
 }
 
 #banner {
@@ -339,6 +339,7 @@ button, input, textarea {
     padding: clamp(32px, 5vw, 56px) 24px;
     border-radius: var(--card-radius);
     background-color: #896c61;
+    background-position: center 22%;
     background-blend-mode: multiply;
     --counter-max-fs: 3.4rem;
 }
@@ -393,6 +394,10 @@ button, input, textarea {
 
 .invitation {
     background: transparent;
+}
+
+.invitation-vu-quy {
+    grid-column: 1 / -1;
 }
 
 .invitation-container {

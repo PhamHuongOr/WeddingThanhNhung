@@ -2,9 +2,9 @@
 
 ## Overview
 
-The wedding website of **Thanh & Nhung**. The hero announces **Lễ Thành Hôn**, **03/01/2027 at 11:00**, at **Tư gia nhà trai**. The reception invitation and countdown use the same date and time. The separate ceremony invitation remains on **20/11/2026** at **Giáo xứ Kẻ Vang, Giáo phận Hà Tĩnh**.
+The wedding website of **Thanh & Nhung**. The hero announces **Lễ Thành Hôn**, **03/01/2027 at 10:00**, at **Tư gia nhà trai**. The reception invitation and countdown use the same date and time. The separate ceremony invitation remains on **20/11/2026** at **Giáo xứ Kẻ Vang, Giáo phận Hà Tĩnh**. The **Lễ Vu Quy** card shows **01/01/2027 at 10:00**; no venue is listed.
 
-Verified lunar dates: [20/11/2026 corresponds to 12/10, Bính Ngọ](https://amlich.vn/xem-ngay-tot-xau-20-11-2026); [03/01/2027 corresponds to 26/11/2026, Bính Ngọ](https://xskt.com.vn/lich-am-van-nien/ngay/3-1-2027). The early-January event is still in the previous lunar year; both invitation cards and the hero use the explicit lunar year name.
+Verified lunar dates: [20/11/2026 corresponds to 12/10, Bính Ngọ](https://amlich.vn/xem-ngay-tot-xau-20-11-2026); [03/01/2027 corresponds to 26/11/2026, Bính Ngọ](https://xskt.com.vn/lich-am-van-nien/ngay/3-1-2027). The November ceremony card, reception card and hero use the explicit lunar year name.
 
 It is a single static page (`index.html`), ready to deploy on Vercel or serve with nginx in Docker. Wedding photos are optimized local assets in `wp-content/photos/`, sourced from the originals in `image/`. Only the background song is still hosted on S3 (`s3.ap-southeast-1.amazonaws.com/tynab.wedding/audio/ido.mp3`).
 
@@ -15,10 +15,10 @@ It is a single static page (`index.html`), ready to deploy on Vercel or serve wi
 1. **Welcome gate**: *Start* (with music) or *Enter without music*. It is shown once per browser tab.
 2. **Hero**: calligraphic names, date and venue, without duplicate action icons.
 3. **About us**: the bride and the groom. Text links “Liên hệ” open individual phone popups with call/copy actions; “Mừng cưới” links open their gift details.
-4. **Wedding countdown and invitation cards**: days, hours, minutes and seconds until 03/01/2027 at 11:00 (Vietnam time, UTC+7), stopping at zero when the date arrives, then one card per ceremony with address, date and lunar date.
+4. **Wedding countdown and invitation cards**: the countdown stops at zero on 03/01/2027 at 10:00 (Vietnam time, UTC+7). The Lễ Vu Quy card shows its date and time; the November ceremony and reception cards also show their venues and lunar dates.
 5. **Family addresses**: separate groom/bride family cards with names, addresses and Google Maps directions. Map buttons appear here rather than being repeated in the hero and invitation cards. Update the addresses here and in the invitation cards if the owners supply new locations.
 6. **Dress code / schedule** for the day.
-7. **Wedding Album**: 48 selected photos from both supplied wedding shoots, with portrait thumbnails and full-aspect-ratio lightbox images.
+7. **Wedding Album**: 22 distinct photos from the supplied wedding shoot, with portrait thumbnails and full-aspect-ratio lightbox images.
 8. **Gift popups (About us)**: individual gift popups with confirmed QR images, bank/account details and copy-account buttons for Nhung (Vietcombank) and Thanh (BIDV).
 9. **Wishes**: Vietnamese name/message form and a newest-first guestbook showing the sender, message and Vietnam-local timestamp. The local demo stores wishes only in the current browser's `localStorage` (`thanh-nhung-wishes-v1`) and syncs across its tabs. This is not a shared guestbook; a backend/database is needed for guests on different devices to see the same wishes. Required fields and lengths are validated; messages are rendered as plain text.
    The preview includes 10 fictional wishes, each marked “Lời chúc mẫu”. These are not written to localStorage. The letter-style form sits beside four greeting cards per page (one column on phones), with Previous/Next navigation instead of an inner scrollbar. Actual submissions appear first on page one and retain their timestamps; reloading does not duplicate the examples or replace saved messages.
@@ -33,7 +33,7 @@ It is a single static page (`index.html`), ready to deploy on Vercel or serve wi
 index.html                  the page (markup + a small inline script)
 wp-content/
   themes/css, assets/       site styles (UIkit, theme, wedding, style.css)
-  photos/                   optimized hero/portraits/backgrounds, 48 gallery photos + thumbnails, social preview
+  photos/                   optimized hero/portraits/backgrounds, 22 gallery photos + thumbnails, social preview
   themes/assets/wedding-theme.css  shared ivory/rose palette, Cormorant Garamond headings, Quicksand body text, WindSong names, card/button spacing and responsive layouts
   themes/js/                UIkit, AOS and main-wedding8a54.js (sliders, lightbox, animations)
   themes/font/              SVN-Gilroy
@@ -142,7 +142,7 @@ The printed QR code (`tools/qr_code.py`) points to `https://www.yamiannephilim.c
 
 ## Local wedding photos
 
-All sample wedding photographs have been replaced with supplied photos. The 48-photo album combines the earlier selection with the new shoot in `image/CHUP CUOI 8.12 D2-1-001/CHUP CUOI 8.12 D2/`. The 535 original files (about 2.7 GB) stay untouched in the local `image/` folder. Originals are ignored by Git and the Vercel uploader; the generated assets under `wp-content/photos/` are the files to commit and deploy. Docker and Vercel builds already include this directory through the existing site allowlist.
+All wedding photographs are sourced from the JPEGs in `image/`. The album shows 22 distinct photos; two byte-for-byte copies are omitted. The originals stay untouched and are ignored by Git and the Vercel uploader. Docker and Vercel deploy the generated assets under `wp-content/photos/`.
 
 `scripts/site-images.json` records every source filename, role, crop and gallery selection. To change a selection or regenerate the assets:
 
@@ -152,11 +152,11 @@ python scripts/prepare-images.py
 npm run build
 ```
 
-The manual conversion script corrects EXIF orientation, converts non-sRGB color profiles, removes metadata, resizes the photos and writes WebP assets. Vercel builds do not need Python or the high-resolution originals. The generated site images total about 8.2 MB, including:
+The manual conversion script corrects EXIF orientation, converts non-sRGB color profiles, removes metadata, resizes the photos and writes WebP assets. Vercel builds do not need Python or the high-resolution originals. The generated site images total about 2.7 MB, including:
 
-- Separate landscape/portrait hero images selected through a responsive `picture` element.
-- Cropped portraits for Nhung and Thanh, ceremony/reception images, a ring-exchange countdown background, and a black-and-white thank-you background.
-- 24 lightbox images (up to 2400 px) and 24 separate 640 x 800 thumbnails.
+- Separate hero photos for wider screens and phones, selected through a responsive `picture` element.
+- Portraits for Nhung and Thanh, invitation photos, and backgrounds for the countdown and thank-you sections.
+- 22 full-frame lightbox photos and 22 separate 640 x 800 thumbnails.
 - A matching favicon and 1200 x 630 JPEG social preview. Set the Open Graph image to an absolute URL on the final production domain when that domain is confirmed.
 
 Portraits, album thumbnails and backgrounds load lazily; the hero has high fetch priority. The old sequential preloader was removed so visiting the first screen no longer downloads the whole album. Existing decorative schedule icons and sample payment QR codes retain their separate purposes. No wedding photograph is fetched from the original S3 bucket.
