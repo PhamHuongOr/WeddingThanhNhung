@@ -2,7 +2,7 @@
 
 ## Overview
 
-The wedding website of **Thanh & Nhung**. The hero announces **Lễ Thành Hôn**, **03/01/2027 at 10:00**, at **Tư gia nhà trai**. The reception invitation and countdown use the same date and time. The separate ceremony invitation remains on **20/11/2026** at **Giáo xứ Kẻ Vang, Giáo phận Hà Tĩnh**. The **Lễ Vu Quy** card shows **01/01/2027 at 10:00**; no venue is listed.
+The wedding website of **Thanh & Nhung**. The hero announces **Lễ Thành Hôn**, **03/01/2027 at 10:00**, at **Tư gia nhà trai**. The reception invitation and countdown use the same date and time. The separate ceremony invitation remains on **20/11/2026** at **Giáo xứ Kẻ Vang, Giáo phận Hà Tĩnh**. The **Lễ Vu Quy** card shows **01/01/2027 at 10:00** at **Thôn Phương Mỹ, xã Hà Linh, tỉnh Hà Tĩnh**.
 
 Verified lunar dates: [20/11/2026 corresponds to 12/10, Bính Ngọ](https://amlich.vn/xem-ngay-tot-xau-20-11-2026); [03/01/2027 corresponds to 26/11/2026, Bính Ngọ](https://xskt.com.vn/lich-am-van-nien/ngay/3-1-2027). The November ceremony card, reception card and hero use the explicit lunar year name.
 
@@ -15,7 +15,7 @@ It is a single static page (`index.html`), ready to deploy on Vercel or serve wi
 1. **Welcome gate**: *Start* (with music) or *Enter without music*. It is shown once per browser tab.
 2. **Hero**: calligraphic names, date and venue, without duplicate action icons.
 3. **About us**: the bride and the groom. Text links “Liên hệ” open individual phone popups with call/copy actions; “Mừng cưới” links open their gift details.
-4. **Wedding countdown and invitation cards**: the countdown stops at zero on 03/01/2027 at 10:00 (Vietnam time, UTC+7). The Lễ Vu Quy card shows its date and time; the November ceremony and reception cards also show their venues and lunar dates.
+4. **Wedding countdown and invitation cards**: the countdown stops at zero on 03/01/2027 at 10:00 (Vietnam time, UTC+7). All invitation cards show their date, time and venue; the November ceremony and reception cards also show their lunar dates.
 5. **Family addresses**: separate groom/bride family cards with names, addresses and Google Maps directions. Map buttons appear here rather than being repeated in the hero and invitation cards. Update the addresses here and in the invitation cards if the owners supply new locations.
 6. **Dress code / schedule** for the day.
 7. **Wedding Album**: 22 distinct photos from the supplied wedding shoot, with portrait thumbnails and full-aspect-ratio lightbox images.
