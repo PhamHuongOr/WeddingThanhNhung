@@ -1764,7 +1764,8 @@ main {
     color: #386440;
 }
 
-.wishes-status[data-state="error"] {
+.wishes-status[data-state="error"],
+.wishes-status[data-state="load-error"] {
     color: #ac3434;
 }
 

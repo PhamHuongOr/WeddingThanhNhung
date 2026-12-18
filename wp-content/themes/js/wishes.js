@@ -56,21 +56,36 @@
     const pageLabel = document.getElementById('wishes-page');
     const pageSize = 4;
     let currentPage = 0;
+    let sharedWishes = [];
+    let refreshVersion = 0;
+    let submitting = false;
+    let pendingSubmission;
+    const submitButton = form.querySelector('button[type="submit"]');
     const status = document.getElementById('wishes-status');
     const emptyState = document.getElementById('wishes-empty').cloneNode(true);
     const dateFormat = new Intl.DateTimeFormat('vi-VN', {
         dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh',
     });
 
-    function readWishes() {
-        const saved = localStorage.getItem(storageKey);
-        if (!saved) return [];
-        const parsed = JSON.parse(saved);
-        if (!Array.isArray(parsed)) throw new Error('Invalid wishes data');
-        return parsed.filter(wish => wish &&
+    function isWish(wish) {
+        return wish &&
             typeof wish.name === 'string' && wish.name.trim().length > 0 && wish.name.length <= 80 &&
             typeof wish.message === 'string' && wish.message.trim().length > 0 && wish.message.length <= 1000 &&
-            typeof wish.createdAt === 'string' && Number.isFinite(Date.parse(wish.createdAt)));
+            typeof wish.createdAt === 'string' && Number.isFinite(Date.parse(wish.createdAt));
+    }
+
+    // Preserve old entries on their original device without publishing them automatically.
+    function readLocalWishes() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            return Array.isArray(saved) ? saved.filter(isWish) : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function renderGuestbook(resetPage = false) {
+        renderWishes([...sharedWishes, ...readLocalWishes().map(wish => ({ ...wish, isLocal: true }))], resetPage);
     }
 
     function showStatus(message, state) {
@@ -112,6 +127,7 @@
             } else {
                 detail.dateTime = wish.createdAt;
                 detail.textContent = dateFormat.format(new Date(wish.createdAt));
+                if (wish.isLocal) detail.textContent += ' · Chỉ lưu trên thiết bị này';
             }
             card.append(heading, message, detail);
             cards.append(card);
@@ -123,11 +139,21 @@
         nextButton.disabled = currentPage >= pages - 1;
     }
 
-    function refreshWishes() {
+    async function refreshWishes() {
+        const version = ++refreshVersion;
         try {
-            renderWishes(readWishes());
+            const response = await fetch('/api/wishes', { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+            if (!response.ok) throw new Error('Could not load guestbook');
+            const { wishes } = await response.json();
+            if (!Array.isArray(wishes)) throw new Error('Invalid guestbook response');
+            if (version !== refreshVersion) return;
+            sharedWishes = wishes.filter(isWish);
+            renderGuestbook();
+            if (status.dataset.state === 'load-error') showStatus('', '');
         } catch {
-            showStatus('Chưa đọc được lời chúc đã lưu. Bạn hãy kiểm tra quyền lưu dữ liệu của trình duyệt hoặc thử lại.', 'error');
+            if (version === refreshVersion && !submitting && !status.textContent) {
+                showStatus('Chưa tải được lời chúc từ máy chủ. Vui lòng tải lại trang để thử lại.', 'load-error');
+            }
         }
     }
 
@@ -141,8 +167,9 @@
         });
     }
 
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
         event.preventDefault();
+        if (submitting) return;
         const name = nameInput.value.trim();
         const message = messageInput.value.trim();
         nameInput.setCustomValidity(!name ? 'Bạn vui lòng nhập tên.' : name.length > 80 ? 'Tên tối đa 80 ký tự.' : '');
@@ -154,21 +181,47 @@
         }
         if (!form.reportValidity()) return;
 
+        submitting = true;
+        submitButton.disabled = true;
+        nameInput.readOnly = messageInput.readOnly = true;
+        showStatus('Đang gửi lời chúc…', '');
         try {
-            const wishes = [{ name, message, createdAt: new Date().toISOString() }, ...readWishes()];
-            localStorage.setItem(storageKey, JSON.stringify(wishes));
-            renderWishes(wishes, true);
+            if (pendingSubmission?.name !== name || pendingSubmission?.message !== message) {
+                pendingSubmission = { id: crypto.randomUUID(), name, message };
+            }
+            const response = await fetch('/api/wishes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(pendingSubmission),
+                signal: AbortSignal.timeout(10000),
+            });
+            if (response.status === 429) {
+                showStatus('Bạn đã gửi quá nhiều lời chúc. Vui lòng thử lại sau ít phút.', 'error');
+                return;
+            }
+            if (!response.ok) throw new Error('Could not save wish');
+            const { wish } = await response.json();
+            if (!isWish(wish) || wish.id !== pendingSubmission.id) throw new Error('Invalid guestbook response');
+            pendingSubmission = undefined;
+            ++refreshVersion;
+            sharedWishes = [wish, ...sharedWishes.filter(entry => entry.id !== wish.id)];
+            renderGuestbook(true);
             form.reset();
             lengthLabel.textContent = '0 / 1000 ký tự';
-            showStatus('Đã lưu lời chúc của bạn trên trình duyệt này. Thanh và Nhung cảm ơn bạn!', 'success');
+            showStatus('Đã gửi lời chúc vào sổ chung. Thanh và Nhung cảm ơn bạn!', 'success');
+            void refreshWishes();
         } catch {
-            showStatus('Chưa lưu được lời chúc. Nội dung bạn nhập vẫn được giữ lại; vui lòng kiểm tra quyền lưu dữ liệu hoặc thử lại.', 'error');
+            showStatus('Chưa xác nhận được lời chúc đã lưu. Nội dung bạn nhập vẫn được giữ lại; vui lòng kiểm tra rồi thử lại.', 'error');
+        } finally {
+            submitting = false;
+            submitButton.disabled = false;
+            nameInput.readOnly = messageInput.readOnly = false;
         }
     });
 
     function changePage(direction) {
         currentPage = Math.max(0, currentPage + direction);
-        refreshWishes();
+        renderGuestbook();
         list.focus({ preventScroll: true });
         list.scrollIntoView({
             block: 'start',
@@ -178,9 +231,10 @@
     previousButton.addEventListener('click', () => changePage(-1));
     nextButton.addEventListener('click', () => changePage(1));
 
-    // Keep the guestbook in sync across tabs on the same browser.
     window.addEventListener('storage', event => {
-        if (event.key === storageKey || event.key === null) refreshWishes();
+        if (event.key === storageKey || event.key === null) renderGuestbook();
     });
-    refreshWishes();
+    window.addEventListener('focus', () => { if (!submitting) void refreshWishes(); });
+    renderGuestbook();
+    void refreshWishes();
 })();

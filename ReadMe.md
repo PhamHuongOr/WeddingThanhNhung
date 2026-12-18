@@ -1,132 +1,144 @@
-# WEDDING INVITATION WEBSITE
+# WEBSITE THIỆP CƯỚI THANH & NHUNG
 
-## Overview
+## Tổng quan
 
-The wedding website of **Thanh & Nhung**. The hero announces **Lễ Thành Hôn**, **03/01/2027 at 10:00**, at **Tư gia nhà trai**. The reception invitation and countdown use the same date and time. The separate ceremony invitation remains on **20/11/2026** at **Giáo xứ Kẻ Vang, Giáo phận Hà Tĩnh**. The **Lễ Vu Quy** card shows **01/01/2027 at 10:00** at **Thôn Phương Mỹ, xã Hà Linh, tỉnh Hà Tĩnh**.
+- **Lễ Thành Hôn và Tiệc cưới:** 10:00 ngày **03/01/2027** tại **tư gia nhà trai**. Ảnh bìa và bộ đếm ngược dùng cùng mốc thời gian này.
+- **Lễ cưới tại nhà thờ:** ngày **20/11/2026** tại **Giáo xứ Kẻ Vang, Giáo phận Hà Tĩnh**.
+- **Lễ Vu Quy:** 10:00 ngày **01/01/2027** tại **Thôn Phương Mỹ, xã Hà Linh, tỉnh Hà Tĩnh**.
 
-Verified lunar dates: [20/11/2026 corresponds to 12/10, Bính Ngọ](https://amlich.vn/xem-ngay-tot-xau-20-11-2026); [03/01/2027 corresponds to 26/11/2026, Bính Ngọ](https://xskt.com.vn/lich-am-van-nien/ngay/3-1-2027). The November ceremony card, reception card and hero use the explicit lunar year name.
+Ngày âm lịch đã đối chiếu: [20/11/2026 là ngày 12/10 năm Bính Ngọ](https://amlich.vn/xem-ngay-tot-xau-20-11-2026) và [03/01/2027 là ngày 26/11 năm Bính Ngọ](https://xskt.com.vn/lich-am-van-nien/ngay/3-1-2027). Thiệp lễ cưới tháng 11, thiệp tiệc cưới và phần ảnh bìa đều ghi rõ tên năm âm lịch.
 
-It is a single static page (`index.html`), ready to deploy on Vercel or serve with nginx in Docker. Wedding photos are optimized local assets in `wp-content/photos/`, sourced from the originals in `image/`. Only the background song is still hosted on S3 (`s3.ap-southeast-1.amazonaws.com/tynab.wedding/audio/ido.mp3`).
+Thiệp là một trang tĩnh (`index.html`), có thể triển khai trên Vercel hoặc phục vụ bằng nginx trong Docker. Ảnh gốc nằm trong `image/`; ảnh đã tối ưu cho web nằm trong `wp-content/photos/`. Nhạc nền vẫn được lưu trên S3 (`s3.ap-southeast-1.amazonaws.com/tynab.wedding/audio/ido.mp3`).
 
----
+## Các phần trên thiệp
 
-## Sections
+1. **Màn hình chào:** khách chọn mở thiệp có nhạc hoặc không bật nhạc. Màn hình này chỉ xuất hiện một lần trong mỗi thẻ trình duyệt.
+2. **Ảnh bìa:** tên cô dâu và chú rể viết kiểu thư pháp, kèm ngày giờ và địa điểm.
+3. **Giới thiệu:** liên kết “Liên hệ” mở hộp thoại để gọi hoặc sao chép số điện thoại; “Mừng cưới” mở thông tin mừng cưới của từng người.
+4. **Đếm ngược và thiệp mời:** bộ đếm dừng ở 0 lúc 10:00 ngày 03/01/2027 theo giờ Việt Nam (UTC+7). Các thiệp hiển thị ngày, giờ và địa điểm; thiệp lễ cưới tháng 11 và thiệp tiệc cưới có thêm ngày âm lịch.
+5. **Địa chỉ hai bên gia đình:** có thông tin nhà trai, nhà gái và nút chỉ đường bằng Google Maps. Khi đổi địa điểm, hãy cập nhật cả mục này và thiệp liên quan.
+6. **Album cưới:** 22 ảnh khác nhau, có ảnh thu nhỏ dọc và chế độ xem ảnh lớn giữ nguyên tỷ lệ.
+7. **Mừng cưới:** mã QR, thông tin ngân hàng và nút sao chép số tài khoản của Nhung (Vietcombank) và Thanh (BIDV).
+8. **Sổ lời chúc:** API `/api/wishes` trên Vercel lưu lời chúc công khai vào Supabase. Sổ hiển thị tối đa 200 lời chúc mới nhất, kèm thời gian theo giờ Việt Nam, mỗi trang 4 lời chúc. Dữ liệu được kiểm tra ở cả biểu mẫu lẫn máy chủ và hiển thị dưới dạng văn bản thuần.
+   - 10 lời chúc minh họa có nhãn “Lời chúc mẫu” và không được lưu vào Supabase.
+   - Lời chúc cũ từng lưu trong trình duyệt vẫn hiện trên thiết bị đã lưu và không tự động đăng lên sổ chung.
+9. **Lời cảm ơn.**
+10. **Nhạc nền** (`ido.mp3`): có nút nổi để bật hoặc tắt nhạc. Sau khi khách tắt, nhạc không tự bật lại.
 
-1. **Welcome gate**: *Start* (with music) or *Enter without music*. It is shown once per browser tab.
-2. **Hero**: calligraphic names, date and venue, without duplicate action icons.
-3. **About us**: the bride and the groom. Text links “Liên hệ” open individual phone popups with call/copy actions; “Mừng cưới” links open their gift details.
-4. **Wedding countdown and invitation cards**: the countdown stops at zero on 03/01/2027 at 10:00 (Vietnam time, UTC+7). All invitation cards show their date, time and venue; the November ceremony and reception cards also show their lunar dates.
-5. **Family addresses**: separate groom/bride family cards with names, addresses and Google Maps directions. Map buttons appear here rather than being repeated in the hero and invitation cards. Update the addresses here and in the invitation cards if the owners supply new locations.
-6. **Dress code / schedule** for the day.
-7. **Wedding Album**: 22 distinct photos from the supplied wedding shoot, with portrait thumbnails and full-aspect-ratio lightbox images.
-8. **Gift popups (About us)**: individual gift popups with confirmed QR images, bank/account details and copy-account buttons for Nhung (Vietcombank) and Thanh (BIDV).
-9. **Wishes**: Vietnamese name/message form and a newest-first guestbook showing the sender, message and Vietnam-local timestamp. The local demo stores wishes only in the current browser's `localStorage` (`thanh-nhung-wishes-v1`) and syncs across its tabs. This is not a shared guestbook; a backend/database is needed for guests on different devices to see the same wishes. Required fields and lengths are validated; messages are rendered as plain text.
-   The preview includes 10 fictional wishes, each marked “Lời chúc mẫu”. These are not written to localStorage. The letter-style form sits beside four greeting cards per page (one column on phones), with Previous/Next navigation instead of an inner scrollbar. Actual submissions appear first on page one and retain their timestamps; reloading does not duplicate the examples or replace saved messages.
-10. **Thank You**.
-11. **Background music** (`ido.mp3`) with a floating on/off button. It stays off once a guest turns it off.
+## Cấu trúc dự án
 
----
-
-## Project layout
-
-```
-index.html                  the page (markup + a small inline script)
+```text
+index.html                         Trang thiệp và một đoạn JavaScript nội tuyến
+api/wishes.js                      API đọc và lưu lời chúc trên Vercel
 wp-content/
-  themes/css, assets/       site styles (UIkit, theme, wedding, style.css)
-  photos/                   optimized hero/portraits/backgrounds, 22 gallery photos + thumbnails, social preview
-  themes/assets/wedding-theme.css  shared ivory/rose palette, Cormorant Garamond headings, Quicksand body text, WindSong names, card/button spacing and responsive layouts
-  themes/js/                UIkit, AOS and main-wedding8a54.js (sliders, lightbox, animations)
-  themes/font/              SVN-Gilroy
-  pic/                      favicon and dress-code icons
-  vendor/                   pinned copies of Swiper, Fancybox, lazysizes, Remix Icon (see VERSIONS.md)
-nginx.conf                  gzip, cache headers, no dotfiles
-Dockerfile.nginx, .dockerignore   image with only the site files
-Jenkinsfile                 build, smoke test, push, deploy, Telegram notifications
-tools/                      qr_code.py (QR for the printed cards), cwebp-jpg.bat (bulk JPG -> full-size WebP)
+  photos/                          Ảnh bìa, chân dung, ảnh nền, album, ảnh chia sẻ
+  themes/css/                      Các tệp CSS của giao diện
+  themes/assets/wedding-theme.css  Màu ngà/hồng, phông chữ và bố cục thích ứng
+  themes/js/                       Mã giao diện, hiệu ứng, album và sổ lời chúc
+  themes/font/                     Phông SVN-Gilroy
+  pic/                             Biểu tượng trang và mã QR
+  vendor/                          Các thư viện đóng gói sẵn (xem VERSIONS.md)
+nginx.conf                         Nén gzip, bộ nhớ đệm và chặn tệp bắt đầu bằng dấu chấm
+Dockerfile.nginx, .dockerignore    Đóng gói các tệp cần để phục vụ thiệp
+Jenkinsfile                        Build, kiểm tra, đẩy ảnh Docker, triển khai và báo Telegram
+tools/                             Tạo QR cho thiệp in và chuyển JPG sang WebP hàng loạt
 ```
 
-## Technologies
+## Công nghệ
 
-- **UIkit**: grid, scrollspy (the counter reuses its countdown number/label styles).
-- **Swiper**: coverflow albums.
-- **Fancybox**: lightbox for the albums and the gift QR.
-- **AOS**: scroll animations (once, and off for visitors who prefer reduced motion).
-- **lazysizes**: lazy loading of images, backgrounds and video posters.
-- **Remix Icon**: icons.
-- **Falling petals**: lightweight CSS petals across the page (20 on desktop, 12 on mobile), with no image downloads or interaction blocking. The effect pauses in background tabs, hides while viewing popups/photos, and respects the visitor's reduced-motion preference, including changes made while the page is open.
+- **UIkit:** lưới bố cục, hiệu ứng cuộn và kiểu hiển thị số, nhãn của bộ đếm.
+- **Swiper:** trình chiếu album dạng coverflow.
+- **Fancybox:** xem ảnh lớn và mã QR mừng cưới.
+- **AOS:** hiệu ứng khi cuộn, chạy một lần và tắt khi khách chọn giảm chuyển động.
+- **lazysizes:** tải ảnh, ảnh nền và ảnh đại diện video khi cần.
+- **Remix Icon:** biểu tượng giao diện.
+- **Hiệu ứng cánh hoa:** dùng CSS, không tải thêm ảnh hay chặn tương tác. Có 20 cánh trên máy tính và 12 cánh trên điện thoại; tạm dừng khi chuyển thẻ, ẩn khi mở ảnh/hộp thoại và tôn trọng tùy chọn giảm chuyển động.
 
----
+## Chạy trên máy tính
 
-## Run locally
-
-With Node.js 22 (no third-party packages or environment variables required):
+Dùng Node.js 22. Không cần gói bên thứ ba hoặc biến môi trường để xem phần tĩnh:
 
 ```bash
 npm ci
 npm run dev
-# open http://localhost:3000 or http://localhost:3000/wedding-card
+# Mở http://localhost:3000 hoặc http://localhost:3000/wedding-card
 ```
 
-Build and preview the exact static files deployed to Vercel:
+Tạo và xem thử bản tĩnh dùng để triển khai:
 
 ```bash
 npm run build
 npm run preview
-# open http://localhost:3000
+# Mở http://localhost:3000
 ```
 
-The build copies only `index.html` and `wp-content/` into `dist/`. It fails if an asset is still a Git LFS pointer; run `git lfs pull` to download the actual files before rebuilding.
+Lệnh build chỉ sao chép `index.html` và `wp-content/` vào `dist/`. Nếu tệp ảnh vẫn là tệp con trỏ Git LFS, build sẽ dừng. Chạy `git lfs pull` để tải tệp thật rồi build lại.
 
-Alternatively, with Python:
+Có thể dùng Python để xem trang tĩnh:
 
 ```bash
 python3 -m http.server 8000
-# open http://localhost:8000
+# Mở http://localhost:8000
 ```
 
-Or the same way it runs in production:
+Hoặc chạy bản tĩnh bằng Docker:
 
 ```bash
 docker build -f Dockerfile.nginx -t wedding .
 docker run --rm -p 8080:80 wedding
-# open http://localhost:8080
+# Mở http://localhost:8080
 ```
 
-## Deploy
+## Triển khai
 
 ### Vercel
 
-From the repository root:
+Từ thư mục gốc của kho mã, chạy:
 
 ```bash
 npx vercel login
 npx vercel --prod
 ```
 
-Choose the intended Vercel account/team and create or link the `yami-buzzy` project. `vercel.json` sets the framework to **Other**, the build command to `npm run build`, and the output directory to `dist`. No environment variables are needed. Local project/account settings in `.vercel/` are ignored by Git.
+Chọn đúng tài khoản hoặc nhóm Vercel, rồi tạo hoặc liên kết dự án `yami-buzzy`. `vercel.json` đặt cấu hình **Other**, lệnh build `npm run build` và thư mục đầu ra `dist`. Git bỏ qua cấu hình tài khoản và dự án cục bộ trong `.vercel/`.
 
-For automatic deployments, push these files to GitHub and import the repository at https://vercel.com/new (or connect it under the Vercel project's Git settings). Use repository root `./`, the **Other** preset, and the build/output settings above. Select `main` as the production branch. All deployed images are regular Git files, so Git LFS is not required.
+Để tự động triển khai, đẩy mã lên GitHub rồi nhập kho mã tại https://vercel.com/new hoặc kết nối trong mục **Git** của dự án Vercel. Chọn thư mục gốc `./`, giữ cấu hình build ở trên và chọn nhánh `main` cho môi trường Production. Ảnh triển khai là tệp Git thông thường, không cần Git LFS.
 
-Both `/` and `/wedding-card` serve the invitation. Trailing slashes redirect to the path without a slash so relative asset URLs resolve correctly. Missing files return 404. The output excludes source scripts, tools and deployment files. Images/fonts have a 30-day browser cache; HTML/CSS/JS revalidate on each visit.
+Cả `/` và `/wedding-card` đều mở thiệp. Đường dẫn có dấu `/` ở cuối sẽ chuyển về đường dẫn không có dấu `/` để liên kết tương đối hoạt động đúng. Tệp không tồn tại trả về 404. Bản tĩnh không chứa công cụ, mã nguồn hỗ trợ hoặc tệp cấu hình triển khai. Ảnh và phông chữ được lưu đệm 30 ngày; HTML, CSS và JavaScript được kiểm tra lại khi truy cập.
 
-To keep existing printed QR codes working, route `www.yamiannephilim.com/wedding-card` to this deployment through the current host, or add the domain in Vercel **Settings > Domains** and apply the DNS records Vercel provides. Deploying to a new `.vercel.app` URL alone does not move the existing domain. The page's `og:url` still points to that original domain; update it in `index.html` if the permanent public URL changes.
+Để mã QR đã in tiếp tục hoạt động, chuyển hướng `www.yamiannephilim.com/wedding-card` đến URL thiệp trên Vercel, hoặc kết nối trực tiếp tên miền trong **Settings > Domains** và cấu hình DNS theo hướng dẫn của Vercel. Nếu dùng máy chủ trung gian chuyển tiếp yêu cầu thay vì chuyển hướng, hãy kiểm tra khách trên các mạng khác nhau không bị tính chung giới hạn gửi lời chúc. Chỉ triển khai lên một địa chỉ `.vercel.app` mới không tự chuyển tên miền cũ. Nếu đổi URL chính thức, cập nhật `og:url` trong `index.html`.
 
-Configuration reference: https://vercel.com/docs/project-configuration/vercel-json
+Tham khảo cấu hình: https://vercel.com/docs/project-configuration/vercel-json
 
-### Existing Docker / Jenkins deployment
+### Bật sổ lời chúc chung
 
-Pushing to `develop` triggers the Jenkins job:
+Trang tĩnh không cần biến môi trường. Để lời chúc mới hiển thị trên nhiều thiết bị:
 
-1. **Build**: fails if any site file is still a Git LFS pointer, then builds `yamiannephilim/wedding:<commit>` and `:latest`.
-2. **Test**: starts the new image and checks that the page and `main-wedding8a54.js` are served and `/.git` is not.
-3. **Push**: pushes both tags to Docker Hub.
-4. **Clean / Run**: replaces the `wedding` container on the `yan` network with the new commit's image.
+1. Tạo hoặc mở dự án trong [Supabase Dashboard](https://supabase.com/dashboard). Vào **SQL Editor → New query**, dán toàn bộ nội dung [`supabase/wishes.sql`](supabase/wishes.sql) rồi bấm **Run** để tạo bảng và cấp quyền cho máy chủ. Giữ **Data API** bật.
+2. Sao chép **Project URL** từ hộp thoại **Connect** và **Secret key** (bắt đầu bằng `sb_secret_`) từ **Settings → API Keys**. Không dùng khóa `Publishable` hoặc `anon`.
+3. Vào dự án trên Vercel → **Environment Variables**, thêm `SUPABASE_URL` với giá trị Project URL và `SUPABASE_SECRET_KEY` với giá trị Secret key. Chọn **Production** cho cả hai. Không đưa khóa vào HTML, Git hay gửi qua chat. Có thể bỏ qua **Preview**; nếu muốn thử gửi lời chúc trên Preview, dùng dự án Supabase riêng.
+4. Triển khai bản mã mới rồi gửi một lời chúc thử. Mở cùng đường dẫn trên thiết bị khác hoặc cửa sổ riêng tư để kiểm tra. Nếu dùng mã QR in sẵn (`tools/qr_code.py`), hãy kiểm tra cả gửi và đọc lời chúc tại đường dẫn cuối cùng sau khi chuyển hướng.
 
-Every step is reported to Telegram.
+Bản xem thử tĩnh và Docker/nginx không phục vụ `/api/wishes`. Có thể kiểm thử API với Supabase giả lập bằng lệnh:
 
-### Roll back
+```bash
+node --test tests/wishes.test.js
+```
 
-Deploys are tagged with their short commit hash (from the first build of this pipeline on). Make sure the tag exists before removing the running container:
+### Quy trình Docker / Jenkins hiện có
+
+Đẩy mã lên nhánh `develop` sẽ kích hoạt Jenkins:
+
+1. **Build:** kiểm tra để không đóng gói tệp con trỏ Git LFS, sau đó tạo hai thẻ `yamiannephilim/wedding:<commit>` và `:latest`.
+2. **Kiểm tra:** khởi chạy bản mới, kiểm tra trang và `main-wedding8a54.js` truy cập được, còn `/.git` thì không.
+3. **Đẩy ảnh Docker:** đẩy cả hai thẻ lên Docker Hub.
+4. **Thay container:** thay container `wedding` trong mạng `yan` bằng bản mới.
+
+Jenkins gửi thông báo từng bước qua Telegram.
+
+### Quay lại bản trước trên Docker
+
+Từ khi có quy trình này, mỗi bản triển khai được gắn thẻ bằng mã commit rút gọn. Kiểm tra thẻ trước khi xóa container đang chạy:
 
 ```bash
 docker image inspect yamiannephilim/wedding:<previous-commit> >/dev/null || docker pull yamiannephilim/wedding:<previous-commit>
@@ -134,17 +146,13 @@ docker rm -f wedding
 docker run -d --name wedding --network yan --restart=unless-stopped yamiannephilim/wedding:<previous-commit>
 ```
 
-Builds from the old pipeline only ever had `:latest`, so they have no commit tag. To go back to one of those, revert the commits and push; the pipeline rebuilds that version and tags it.
+Thay `<previous-commit>` bằng mã commit cần khôi phục. Các bản cũ chỉ có thẻ `:latest`; để quay lại một bản như vậy, hoàn tác các commit liên quan rồi đẩy mã để Jenkins build và gắn thẻ lại.
 
-The printed QR code (`tools/qr_code.py`) points to `https://www.yamiannephilim.com/wedding-card`. That route has to keep reaching this container.
+## Ảnh cưới
 
----
+Toàn bộ ảnh cưới lấy từ các tệp JPEG trong `image/`. Album có 22 ảnh khác nhau, bỏ qua 2 tệp trùng nội dung. Ảnh gốc được giữ nguyên và không đưa lên Git hay Vercel. Docker và Vercel dùng các ảnh đã tạo trong `wp-content/photos/`.
 
-## Local wedding photos
-
-All wedding photographs are sourced from the JPEGs in `image/`. The album shows 22 distinct photos; two byte-for-byte copies are omitted. The originals stay untouched and are ignored by Git and the Vercel uploader. Docker and Vercel deploy the generated assets under `wp-content/photos/`.
-
-`scripts/site-images.json` records every source filename, role, crop and gallery selection. To change a selection or regenerate the assets:
+`scripts/site-images.json` ghi tên tệp nguồn, vị trí sử dụng, thông số cắt ảnh và danh sách ảnh trong album. Sau khi đổi ảnh hoặc thông số, tạo lại các tệp bằng lệnh:
 
 ```bash
 python -m pip install Pillow
@@ -152,19 +160,17 @@ python scripts/prepare-images.py
 npm run build
 ```
 
-The manual conversion script corrects EXIF orientation, converts non-sRGB color profiles, removes metadata, resizes the photos and writes WebP assets. Vercel builds do not need Python or the high-resolution originals. The generated site images total about 2.7 MB, including:
+Tập lệnh chỉnh hướng theo EXIF, chuyển màu sang sRGB khi cần, xóa siêu dữ liệu, đổi kích thước và lưu ảnh đã tối ưu. Khi build trên Vercel không cần Python hay ảnh gốc. Bộ ảnh triển khai có dung lượng khoảng 2,7 MB, gồm:
 
-- Separate hero photos for wider screens and phones, selected through a responsive `picture` element.
-- Portraits for Nhung and Thanh, invitation photos, and backgrounds for the countdown and thank-you sections.
-- 22 full-frame lightbox photos and 22 separate 640 x 800 thumbnails.
-- A matching favicon and 1200 x 630 JPEG social preview. Set the Open Graph image to an absolute URL on the final production domain when that domain is confirmed.
+- Hai ảnh bìa dành riêng cho màn hình rộng và điện thoại, chọn qua phần tử `picture`.
+- Chân dung Nhung và Thanh, ảnh trên thiệp, ảnh nền bộ đếm ngược và phần cảm ơn.
+- 22 ảnh xem lớn giữ nguyên khung hình và 22 ảnh thu nhỏ 640 × 800 px.
+- Biểu tượng trang và ảnh xem trước khi chia sẻ dạng JPEG 1200 × 630 px. Khi chốt tên miền chính thức, đặt URL tuyệt đối cho ảnh Open Graph.
 
-Portraits, album thumbnails and backgrounds load lazily; the hero has high fetch priority. The old sequential preloader was removed so visiting the first screen no longer downloads the whole album. Existing decorative schedule icons and sample payment QR codes retain their separate purposes. No wedding photograph is fetched from the original S3 bucket.
+Chân dung, ảnh thu nhỏ và ảnh nền chỉ tải khi cần; ảnh bìa được ưu tiên tải trước. Trang không tải toàn bộ album khi vừa mở. Không có ảnh cưới nào tải từ kho S3 cũ.
 
----
+## Ghi công
 
-## Credits
-
-- **Icons**: Remix Icon.
-- **Libraries**: Swiper, Fancybox, lazysizes and Remix Icon are pinned copies; their versions and licenses are in `wp-content/vendor/VERSIONS.md`. UIkit and AOS (both MIT) ship with the theme in `wp-content/themes/`.
-- **Inspiration**: special thanks to the creativity of **[nguyenminhdat](https://github.com/nguyenminhdat)**.
+- **Biểu tượng:** Remix Icon.
+- **Thư viện:** phiên bản và giấy phép của Swiper, Fancybox, lazysizes và Remix Icon được ghi trong `wp-content/vendor/VERSIONS.md`. UIkit và AOS dùng giấy phép MIT, nằm trong `wp-content/themes/`.
+- **Cảm hứng thiết kế:** cảm ơn **[nguyenminhdat](https://github.com/nguyenminhdat)**.
