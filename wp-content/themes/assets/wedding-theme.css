@@ -4,7 +4,7 @@
     --surface: #fffdfb;
     --surface-alt: #f6eeea;
     --primary-color: #80594f;
-    --secondary-color: #b78b80;
+    --secondary-color: #a88076;
     --light-primary: #f1e3dc;
     --text-dark: #4e3f39;
     --text-gray: #786a63;
@@ -54,7 +54,7 @@ button, input, textarea {
 .popup-eyebrow {
     color: var(--primary-color);
     font-family: var(--primary-font);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: .08em;
     line-height: 1.8;
@@ -148,7 +148,7 @@ button, input, textarea {
     padding: 42px 28px 32px;
     border-color: #ffffffa6;
     border-radius: 200px 200px 32px 32px;
-    background: rgba(56, 40, 33, .24);
+    background: linear-gradient(to bottom, rgba(56, 40, 33, .32) 45%, rgba(56, 40, 33, .44) 65%);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
     box-shadow: 0 16px 60px #32231c1f;
@@ -169,6 +169,7 @@ button, input, textarea {
 
 .banner-name-join {
     font-size: .35em;
+    opacity: .95;
 }
 
 .banner-date {
@@ -176,6 +177,7 @@ button, input, textarea {
     padding: 18px 0;
     border-color: #ffffff69;
     font-family: var(--primary-font);
+    text-shadow: 0 0 8px rgba(56, 40, 33, .5);
 }
 
 .group-date {
@@ -222,7 +224,7 @@ button, input, textarea {
 
 .banner-day-month .banner-date-separator {
     font-size: .8em;
-    opacity: .75;
+    opacity: .9;
 }
 
 .banner_year {
@@ -234,10 +236,9 @@ button, input, textarea {
 
 .banner-lunar-date {
     margin-top: 8px;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.7;
     text-wrap: balance;
-    opacity: .9;
 }
 
 .group-add {
@@ -247,11 +248,10 @@ button, input, textarea {
 
 .group-add p {
     font-family: var(--primary-font);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 400;
     letter-spacing: .1em;
     text-transform: uppercase;
-    opacity: .85;
 }
 
 .group-add .banner_location_adress {
@@ -276,7 +276,7 @@ button, input, textarea {
     border: 1px solid #ffffff8c;
     border-radius: 999px;
     background: #ffffff0d;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     line-height: 1.6;
     transition: background .2s ease, transform .2s ease;
@@ -383,7 +383,7 @@ button, input, textarea {
 
 .count-down .uk-countdown-label {
     margin-top: 6px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
 }
 
@@ -458,13 +458,13 @@ button, input, textarea {
 
 .invi_date_text, .invi_year_text {
     border-color: var(--border-soft);
-    font-size: 12px;
+    font-size: 13px;
     white-space: nowrap;
 }
 
 .invi_amlich {
     color: var(--text-gray);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 /* Addresses and the schedule share the same quiet card treatment. */
@@ -616,7 +616,7 @@ button, input, textarea {
 
 .wishes-form-eyebrow {
     color: var(--text-gray);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: .16em;
     text-align: center;
     text-transform: uppercase;
@@ -646,7 +646,7 @@ button, input, textarea {
 
 .wishes-field label {
     color: var(--primary-color);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
 }
 
@@ -654,7 +654,7 @@ button, input, textarea {
 .wishes-form .wishes-field textarea {
     padding: 10px 0;
     border: 0;
-    border-bottom: 1px solid #d9c7bb;
+    border-bottom: 1px solid #a98c7c;
     border-radius: 0;
     background: transparent;
     color: var(--text-dark);
@@ -666,13 +666,17 @@ button, input, textarea {
     min-height: 112px;
 }
 
+.wishes-form .wishes-field ::placeholder {
+    color: #7d716a;
+}
+
 .wishes-form .wishes-field [aria-invalid="true"] {
     border-bottom-color: #ac3434;
 }
 
 .wishes-form .wish-length {
     margin-top: 6px;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .wishes-form .wishes-submit {
@@ -684,8 +688,9 @@ button, input, textarea {
 
 .wishes-form .wishes-local-note,
 .wishes-form .wishes-status {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.8;
+    text-wrap: balance;
 }
 
 .wishes-section .wishes-board {
@@ -713,7 +718,7 @@ button, input, textarea {
     padding: 4px 10px;
     border: 1px solid #dfcbbd;
     background: transparent;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .wishes-section .wishes-list {
@@ -763,12 +768,12 @@ button, input, textarea {
     height: 30px;
     background: #eeddcf;
     color: #79574b;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
 }
 
 .wish-card .wish-author {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     line-height: 1.7;
 }
@@ -787,19 +792,19 @@ button, input, textarea {
 .wish-meta {
     align-self: flex-start;
     color: var(--text-gray);
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
 .wish-card span.wish-meta {
     padding: 0;
     background: transparent;
-    color: #8d7568;
-    font-size: 10px;
+    color: #7f695e;
+    font-size: 12px;
 }
 
 .wish-card time.wish-meta {
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .wishes-pagination {
@@ -818,12 +823,12 @@ button, input, textarea {
     min-width: 88px;
     min-height: 44px;
     padding: 8px 14px;
-    border: 1px solid #d8c2b3;
+    border: 1px solid #a98c7c;
     border-radius: 999px;
     color: var(--primary-color);
     background: #fffdf980;
     font: inherit;
-    font-size: 12px;
+    font-size: 13px;
     cursor: pointer;
 }
 
@@ -836,13 +841,13 @@ button, input, textarea {
 }
 
 .wishes-pagination button:disabled {
-    opacity: .4;
+    opacity: .55;
     cursor: default;
 }
 
 #wishes-page {
     color: var(--text-gray);
-    font-size: 11px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -945,6 +950,10 @@ button, input, textarea {
     outline-offset: 4px;
 }
 
+/* These sit on photos, where the shared outline colour is too close to the background. */
+.about-actions a:focus-visible { outline-color: #fff; }
+.toggleAudio:focus-visible { outline-color: var(--primary-color); }
+
 @media (max-width: 767px) {
     .container { padding-inline: 20px; }
     .banner-container { width: calc(100% - 40px); padding-inline: 24px; }
@@ -963,7 +972,7 @@ button, input, textarea {
     .count-down { padding-inline: 16px; }
     #together-counter { gap: 8px; }
     #together-counter .blur-bg { min-height: 86px; padding: 14px 6px; border-radius: 16px; }
-    .count-down .uk-countdown-label { font-size: 11px; }
+    .count-down .uk-countdown-label { font-size: 12px; }
     .address-card, .wishes-form, .wishes-board { padding: 28px 22px; }
     .invitation-card { padding: 28px 20px; }
     .wishes-board-heading { gap: 10px; }
