@@ -106,7 +106,7 @@ Chọn đúng tài khoản hoặc nhóm Vercel, rồi tạo hoặc liên kết d
 
 Cả `/` và `/wedding-card` đều mở thiệp. Đường dẫn có dấu `/` ở cuối sẽ chuyển về đường dẫn không có dấu `/` để liên kết tương đối hoạt động đúng. Tệp không tồn tại trả về 404. Bản tĩnh không chứa công cụ, mã nguồn hỗ trợ hoặc tệp cấu hình triển khai. Ảnh và phông chữ được lưu đệm 30 ngày; HTML, CSS và JavaScript được kiểm tra lại khi truy cập.
 
-Để mã QR đã in tiếp tục hoạt động, chuyển hướng `www.yamiannephilim.com/wedding-card` đến URL thiệp trên Vercel, hoặc kết nối trực tiếp tên miền trong **Settings > Domains** và cấu hình DNS theo hướng dẫn của Vercel. Nếu dùng máy chủ trung gian chuyển tiếp yêu cầu thay vì chuyển hướng, hãy kiểm tra khách trên các mạng khác nhau không bị tính chung giới hạn gửi lời chúc. Chỉ triển khai lên một địa chỉ `.vercel.app` mới không tự chuyển tên miền cũ. Nếu đổi URL chính thức, cập nhật `og:url` trong `index.html`.
+Để mã QR đã in tiếp tục hoạt động, chuyển hướng `www.yamiannephilim.com/wedding-card` đến URL thiệp trên Vercel, hoặc kết nối trực tiếp tên miền trong **Settings > Domains** và cấu hình DNS theo hướng dẫn của Vercel. Nếu dùng máy chủ trung gian chuyển tiếp yêu cầu thay vì chuyển hướng, hãy kiểm tra khách trên các mạng khác nhau không bị tính chung giới hạn gửi lời chúc. Chỉ triển khai lên một địa chỉ `.vercel.app` mới không tự chuyển tên miền cũ. `index.html` cố ý không khai báo `og:url`: nếu thẻ này trỏ sang tên miền khác, Facebook/Messenger có thể mở nhầm trang. Chỉ thêm lại khi có URL chính thức đang mở đúng thiệp.
 
 Tham khảo cấu hình: https://vercel.com/docs/project-configuration/vercel-json
 
