@@ -963,6 +963,48 @@ button, input, textarea {
     box-shadow: 0 4px 18px #4e3f391a;
 }
 
+.section-nav:not([hidden]) {
+    position: fixed;
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 9999; /* level with the header, which holds the cover photo */
+    display: grid;
+    gap: 10px;
+}
+
+html.with-fancybox .section-nav {
+    display: none;
+}
+
+.section-nav button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ffffff80;
+    border-radius: 50%;
+    background: var(--primary-color);
+    box-shadow: 0 4px 18px #4e3f391a;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background .2s ease, opacity .2s ease;
+}
+
+.section-nav button i {
+    color: inherit;
+}
+
+.section-nav button:hover {
+    background: #69483f;
+}
+
+.section-nav button[aria-disabled="true"] {
+    opacity: .4;
+    cursor: default;
+}
+
 :where(button, a):focus-visible {
     outline: 2px solid var(--secondary-color);
     outline-offset: 4px;
@@ -982,6 +1024,8 @@ button, input, textarea {
 }
 
 @media (max-width: 639px) {
+    /* Stay clear of the fields while a guest is writing a wish. */
+    body:has(.wishes-field :focus) .section-nav { display: none; }
     #banner .banner-bg { object-position: 50% 30%; }
     .about-container, #countdown-section > .container { grid-template-columns: minmax(0, 1fr); }
     .about-container { max-width: 380px; }

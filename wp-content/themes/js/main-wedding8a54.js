@@ -124,4 +124,53 @@ document.addEventListener('click', async (event) => {
     }
 });
 
+// SECTION NAVIGATION: the floating buttons scroll to the previous or next part of the page
+const sectionNav = document.querySelector('.section-nav');
+if (sectionNav) {
+    const upButton = sectionNav.querySelector('[data-direction="up"]');
+    const downButton = sectionNav.querySelector('[data-direction="down"]');
+    // the invitations share a section with the countdown but are a stop of their own
+    const stops = [...document.querySelectorAll('section[id], .invitation-vu-quy')];
+    let target = null; // where a running scroll is heading, so quick repeated clicks keep advancing
+    let settleTimer;
+
+    const stopPositions = () => {
+        const end = document.documentElement.scrollHeight - window.innerHeight;
+        return stops.map((stop) => {
+            const space = stop.matches('section') ? 0 : 32;
+            return Math.round(Math.min(end, Math.max(0, stop.getBoundingClientRect().top + window.scrollY - space)));
+        });
+    };
+    const findStop = (direction, from) => direction === 'up'
+        ? stopPositions().findLast((top) => top < from - 4)
+        : stopPositions().find((top) => top > from + 4);
+    const updateButtons = () => {
+        const from = target ?? window.scrollY;
+        upButton.setAttribute('aria-disabled', findStop('up', from) === undefined);
+        downButton.setAttribute('aria-disabled', findStop('down', from) === undefined);
+    };
+    const settle = () => {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+            target = null;
+            updateButtons();
+        }, 150);
+    };
+
+    sectionNav.addEventListener('click', (event) => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const top = findStop(button.dataset.direction, target ?? window.scrollY);
+        if (top === undefined) return;
+        target = top;
+        window.scrollTo({ top });
+        updateButtons();
+        settle();
+    });
+    window.addEventListener('scroll', settle, { passive: true });
+    window.addEventListener('resize', settle);
+    sectionNav.hidden = false;
+    updateButtons();
+}
+
 // AUDIO toggle lives in the inline script in index.html
