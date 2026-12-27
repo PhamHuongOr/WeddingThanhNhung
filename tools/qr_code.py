@@ -1,6 +1,6 @@
 import qrcode
 
-link = "https://www.yamiannephilim.com/wedding-card"
+link = "https://wedding-thanh-nhung-six.vercel.app/"
 
 qr = qrcode.QRCode(
     version=1,
