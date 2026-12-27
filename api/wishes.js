@@ -11,15 +11,35 @@ function json(body, status = 200, headers = {}) {
 async function supabase(path, body) {
     const url = process.env.SUPABASE_URL;
     const secret = process.env.SUPABASE_SECRET_KEY;
-    if (!url || !secret?.startsWith('sb_secret_')) throw new Error('Missing guestbook storage configuration');
-    const response = await fetch(new URL(`/rest/v1/${path}`, url), {
+    if (!url || !secret?.startsWith('sb_secret_')) {
+        console.error('Guestbook: missing SUPABASE_URL or missing/invalid SUPABASE_SECRET_KEY');
+        throw new Error('Missing guestbook storage configuration');
+    }
+    let endpoint;
+    try {
+        endpoint = new URL(`/rest/v1/${path}`, url);
+        if (endpoint.protocol !== 'https:') throw new Error('HTTPS required');
+    } catch {
+        console.error('Guestbook: SUPABASE_URL must be a valid HTTPS Project URL');
+        throw new Error('Invalid guestbook storage URL');
+    }
+    const response = await fetch(endpoint, {
         method: body ? 'POST' : 'GET',
         headers: { apikey: secret, ...(body && { 'Content-Type': 'application/json' }) },
         body: body ? JSON.stringify(body) : undefined,
         signal: AbortSignal.timeout(5000),
         redirect: 'error',
+    }).catch(() => {
+        console.error('Guestbook: Supabase request failed or timed out');
+        throw new Error('Guestbook storage unavailable');
     });
-    if (!response.ok) throw new Error('Guestbook storage unavailable');
+    if (!response.ok) {
+        const details = await response.json().catch(() => null);
+        const code = typeof details?.code === 'string' && /^(?:PGRST\d{3}|[0-9A-Z]{5})$/.test(details.code)
+            ? details.code : 'unavailable';
+        console.error(`Guestbook: Supabase returned HTTP ${response.status} (code ${code})`);
+        throw new Error('Guestbook storage unavailable');
+    }
     return response.json();
 }
 

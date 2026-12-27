@@ -28,6 +28,7 @@ test('shared guestbook API', async t => {
     let failing = false;
     let loseAcknowledgement = false;
     const submissions = new Map();
+    const errors = t.mock.method(console, 'error', () => {});
     t.mock.method(globalThis, 'fetch', async (endpoint, options) => {
         assert.equal(endpoint.origin, mockURL);
         assert.equal(options.headers.apikey, token);
@@ -108,4 +109,9 @@ test('shared guestbook API', async t => {
     assert.equal((await send('Máy C', 'Thử lại')).status, 503);
     delete process.env.SUPABASE_SECRET_KEY;
     assert.equal((await read()).status, 503);
+    assert.match(errors.mock.calls.at(-1).arguments[0], /missing\/invalid SUPABASE_SECRET_KEY/);
+    process.env.SUPABASE_SECRET_KEY = token;
+    await read();
+    assert.match(errors.mock.calls.at(-1).arguments[0], /HTTP 503/);
+    assert.ok(errors.mock.calls.every(call => !call.arguments[0].includes(token)));
 });
