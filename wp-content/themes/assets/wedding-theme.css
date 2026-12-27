@@ -628,7 +628,7 @@ button, input, textarea {
     border-bottom: 1px solid var(--border-soft);
     color: var(--primary-color);
     font-family: var(--script-font);
-    font-size: clamp(30px, 4vw, 38px);
+    font-size: clamp(26px, 7.7vw, 32px);
     line-height: 1.6;
     text-align: center;
 }
@@ -652,6 +652,8 @@ button, input, textarea {
 
 .wishes-form .wishes-field input,
 .wishes-form .wishes-field textarea {
+    max-width: 100%;
+    margin: 0;
     padding: 10px 0;
     border: 0;
     border-bottom: 1px solid #a98c7c;
@@ -691,6 +693,7 @@ button, input, textarea {
     font-size: 12px;
     line-height: 1.8;
     text-wrap: balance;
+    text-align: center;
 }
 
 .wishes-section .wishes-board {
