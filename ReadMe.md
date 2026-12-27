@@ -3,7 +3,7 @@
 ## Tổng quan
 
 - **Lễ Thành Hôn và Tiệc cưới:** 10:00 ngày **03/01/2027** tại **tư gia nhà trai**. Ảnh bìa và bộ đếm ngược dùng cùng mốc thời gian này.
-- **Lễ cưới tại nhà thờ:** ngày **20/11/2026** tại **Giáo xứ Kẻ Vang, Giáo phận Hà Tĩnh**.
+- **Lễ cưới tại nhà thờ:** 19:00 ngày **20/11/2026** tại **Giáo xứ Kẻ Vang, Giáo phận Hà Tĩnh**.
 - **Lễ Vu Quy:** 10:00 ngày **01/01/2027** tại **Thôn Phương Mỹ, xã Hà Linh, tỉnh Hà Tĩnh**.
 
 Ngày âm lịch đã đối chiếu: [20/11/2026 là ngày 12/10 năm Bính Ngọ](https://amlich.vn/xem-ngay-tot-xau-20-11-2026) và [03/01/2027 là ngày 26/11 năm Bính Ngọ](https://xskt.com.vn/lich-am-van-nien/ngay/3-1-2027). Thiệp lễ cưới tháng 11, thiệp tiệc cưới và phần ảnh bìa đều ghi rõ tên năm âm lịch.
@@ -20,7 +20,7 @@ Thiệp là một trang tĩnh (`index.html`), có thể triển khai trên Verce
 6. **Album cưới:** 22 ảnh khác nhau, có ảnh thu nhỏ dọc và chế độ xem ảnh lớn giữ nguyên tỷ lệ.
 7. **Mừng cưới:** mã QR, thông tin ngân hàng và nút sao chép số tài khoản của Nhung (Vietcombank) và Thanh (BIDV).
 8. **Sổ lời chúc:** API `/api/wishes` trên Vercel lưu lời chúc công khai vào Supabase. Sổ hiển thị tối đa 200 lời chúc mới nhất, kèm thời gian theo giờ Việt Nam, mỗi trang 4 lời chúc. Dữ liệu được kiểm tra ở cả biểu mẫu lẫn máy chủ và hiển thị dưới dạng văn bản thuần.
-   - 10 lời chúc minh họa có nhãn “Lời chúc mẫu” và không được lưu vào Supabase.
+   - 10 lời chúc minh họa, hiển thị không kèm ngày gửi và không được lưu vào Supabase.
    - Lời chúc cũ từng lưu trong trình duyệt vẫn hiện trên thiết bị đã lưu và không tự động đăng lên sổ chung.
 9. **Lời cảm ơn.**
 10. **Nhạc nền** (`ido.mp3`): có nút nổi để bật hoặc tắt nhạc. Sau khi khách tắt, nhạc không tự bật lại.

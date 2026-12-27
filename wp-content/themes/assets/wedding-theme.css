@@ -580,6 +580,15 @@ button, input, textarea {
     box-shadow: var(--card-shadow);
 }
 
+/* Keep the tilt shading on the photo, inside its rounded 5px frame. */
+.album-slide .swiper-slide-shadow-coverflow {
+    top: 5px;
+    left: 5px;
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    border-radius: 19px;
+}
+
 .bank-details, .gift-qr-preview {
     border-color: var(--border-soft);
     border-radius: 20px;
@@ -672,8 +681,19 @@ button, input, textarea {
     color: #7d716a;
 }
 
+/* The fields are single lines, so focus thickens that line. The transparent outline shows in high-contrast mode. */
+.wishes-form .wishes-field :focus-visible {
+    border-bottom-color: var(--primary-color);
+    outline-color: transparent;
+    box-shadow: 0 2px 0 var(--primary-color);
+}
+
 .wishes-form .wishes-field [aria-invalid="true"] {
     border-bottom-color: #ac3434;
+}
+
+.wishes-form .wishes-field [aria-invalid="true"]:focus-visible {
+    box-shadow: 0 2px 0 #ac3434;
 }
 
 .wishes-form .wish-length {
@@ -799,13 +819,6 @@ button, input, textarea {
     line-height: 1.7;
 }
 
-.wish-card span.wish-meta {
-    padding: 0;
-    background: transparent;
-    color: #7f695e;
-    font-size: 12px;
-}
-
 .wish-card time.wish-meta {
     font-size: 12px;
 }
@@ -926,16 +939,18 @@ button, input, textarea {
 }
 
 .section-thankyou .banner-title {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     font-family: var(--script-font);
-    font-size: clamp(48px, 8vw, 76px);
+    font-size: clamp(32px, 4vw, 44px);
     font-style: normal;
 }
 
 .thankyou-des {
-    max-width: 580px;
-    font-size: 16px;
-    line-height: 2;
+    max-width: 800px;
+    font-family: var(--title-font);
+    font-size: clamp(25px, 3.2vw, 36px);
+    font-weight: 500;
+    line-height: 1.5;
     text-wrap: balance;
 }
 

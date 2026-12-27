@@ -3,7 +3,7 @@
     if (!form) return;
 
     const storageKey = 'thanh-nhung-wishes-v1';
-    // Preview content is displayed separately and never saved as guest submissions.
+    // Sample wishes have no date and are never saved as guest submissions.
     const sampleWishes = [
         {
             name: 'Mai Anh',
@@ -45,7 +45,7 @@
             name: 'Quang Huy',
             message: 'Mừng hạnh phúc của Thanh và Nhung! Chúc hai bạn hôm nay, ngày mai và rất nhiều năm sau vẫn luôn là người bạn đồng hành tuyệt vời nhất của nhau.',
         },
-    ].map(wish => ({ ...wish, isSample: true }));
+    ];
     const nameInput = document.getElementById('wish-name');
     const messageInput = document.getElementById('wish-message');
     const lengthLabel = document.getElementById('wish-length');
@@ -85,7 +85,7 @@
     }
 
     function renderGuestbook(resetPage = false) {
-        renderWishes([...sharedWishes, ...readLocalWishes().map(wish => ({ ...wish, isLocal: true }))], resetPage);
+        renderWishes([...sharedWishes, ...readLocalWishes()], resetPage);
     }
 
     function showStatus(message, state) {
@@ -120,16 +120,14 @@
             const message = document.createElement('p');
             message.className = 'wish-message';
             message.textContent = wish.message;
-            const detail = document.createElement(wish.isSample ? 'span' : 'time');
-            detail.className = 'wish-meta';
-            if (wish.isSample) {
-                detail.textContent = 'Lời chúc mẫu';
-            } else {
-                detail.dateTime = wish.createdAt;
-                detail.textContent = dateFormat.format(new Date(wish.createdAt));
-                if (wish.isLocal) detail.textContent += ' · Chỉ lưu trên thiết bị này';
+            card.append(heading, message);
+            if (wish.createdAt) {
+                const date = document.createElement('time');
+                date.className = 'wish-meta';
+                date.dateTime = wish.createdAt;
+                date.textContent = dateFormat.format(new Date(wish.createdAt));
+                card.append(date);
             }
-            card.append(heading, message, detail);
             cards.append(card);
         }
         list.replaceChildren(displayedWishes.length ? cards : emptyState.cloneNode(true));

@@ -15,13 +15,17 @@ if (window.AOS) {
     document.querySelectorAll('[data-aos]').forEach((el) => el.removeAttribute('data-aos'));
 }
 
+// Looping makes Swiper move slides around in the page, so keep the original photo order for the viewer
+const albumLinks = [...document.querySelectorAll('.album-slide [data-fancybox]')];
+
 // SWIPER: both albums autoplay from page load
 window.Swiper && new Swiper(".album-slide", {
     effect: "coverflow",
     grabCursor: true,
     centeredSlides: true,
     slidesPerView: "auto",
-    rewind: true,
+    loop: true,
+    loopAdditionalSlides: 2,
     coverflowEffect: {
         rotate: 50,
         stretch: 0,
@@ -29,7 +33,8 @@ window.Swiper && new Swiper(".album-slide", {
         modifier: 1,
         slideShadows: true,
     },
-    autoplay: reduceMotion ? false : {
+    // Runs even with reduced motion on, at the couple's request; hovering pauses it
+    autoplay: {
         delay: 3000,
         pauseOnMouseEnter: true,
     },
@@ -70,7 +75,7 @@ const imageVietnamese = {
     RESET: 'Đặt lại',
     TOGGLEFS: 'Bật hoặc tắt toàn màn hình',
 };
-window.Fancybox?.bind("[data-fancybox]", {
+const fancyboxOptions = {
     l10n: {
         ...imageVietnamese,
         CLOSE: 'Đóng',
@@ -92,6 +97,15 @@ window.Fancybox?.bind("[data-fancybox]", {
     Carousel: { l10n: galleryVietnamese },
     Images: { Panzoom: { l10n: imageVietnamese } },
     Thumbs: { Carousel: { l10n: galleryVietnamese } },
+};
+window.Fancybox?.bind('[data-fancybox]:not([data-fancybox="pre-wedding"])', fancyboxOptions);
+window.Fancybox && document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const link = event.target.closest('.album-slide [data-fancybox]');
+    if (!link) return;
+
+    event.preventDefault();
+    Fancybox.fromNodes(albumLinks, { ...fancyboxOptions, startIndex: albumLinks.indexOf(link), triggerEl: link });
 });
 
 // Contact details are revealed in individual inline popups.
